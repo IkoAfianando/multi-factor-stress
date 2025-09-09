@@ -1,0 +1,247 @@
+{
+  "multi_factor_stress_scenarios": {
+    "high_impact_combinations": {
+      "scenario_1": {
+        "name": "extreme_heat_power_shortage",
+        "description": "Heat wave causes cooling system failures during peak energy pricing",
+        "factors": {
+          "weather": {
+            "temperature": 38,
+            "humidity": 85,
+            "heat_index": "extreme",
+            "duration_hours": 12
+          },
+          "energy": {
+            "grid_load": "peak",
+            "pricing_multiplier": 2.5,
+            "cooling_power_demand": "critical",
+            "outage_risk": "high"
+          },
+          "production": {
+            "affected_machines": ["1225-1", "Variant 4000", "Variant 6000"],
+            "cooling_dependency": "critical",
+            "priority_jobs_count": 5
+          }
+        },
+        "inference_rules": {
+          "if": "temperature > 35 AND energy_pricing > 2.0 AND high_priority_jobs > 3",
+          "then": [
+            "shutdown_heat_sensitive_machines",
+            "redirect_jobs_to_climate_controlled_lines", 
+            "delay_non_critical_production",
+            "activate_emergency_cooling"
+          ]
+        },
+        "expected_impact": {
+          "production_reduction": "45%",
+          "affected_jobs": 8,
+          "recovery_time_hours": 6,
+          "cost_impact": "high"
+        }
+      },
+      "scenario_2": {
+        "name": "supply_delay_demand_surge", 
+        "description": "Critical coil delivery delayed during high-demand production period",
+        "factors": {
+          "supply_chain": {
+            "coil_delivery_delay_days": 3,
+            "affected_materials": ["steel_coils", "aluminum_sheets"],
+            "supplier_status": "force_majeure",
+            "alternative_suppliers": "limited"
+          },
+          "production": {
+            "backlog_jobs": 12,
+            "high_priority_count": 8,
+            "inventory_level": "critically_low",
+            "due_date_pressure": "extreme"
+          },
+          "demand": {
+            "new_urgent_orders": 4,
+            "customer_priority": "tier_1_automotive",
+            "penalty_clauses": "active"
+          }
+        },
+        "inference_rules": {
+          "if": "supply_delay > 2_days AND inventory < 20% AND urgent_jobs > 5",
+          "then": [
+            "prioritize_existing_stock_usage",
+            "negotiate_customer_deadline_extensions",
+            "activate_backup_supplier_network",
+            "implement_material_substitution_protocol"
+          ]
+        },
+        "expected_impact": {
+          "production_reduction": "60%",
+          "affected_jobs": 12,
+          "recovery_time_days": 5,
+          "cost_impact": "critical"
+        }
+      },
+      "scenario_3": {
+        "name": "storm_outage_operator_shortage",
+        "description": "Storm causes power outage during shift change with operator callouts",
+        "factors": {
+          "weather": {
+            "storm_severity": "severe",
+            "wind_speed": 75,
+            "power_outage_duration": 4,
+            "flooding_risk": "moderate"
+          },
+          "energy": {
+            "grid_status": "emergency_restoration",
+            "generator_capacity": "limited",
+            "critical_systems_only": true
+          },
+          "workforce": {
+            "shift_coverage": "60%",
+            "experienced_operators": "40%",
+            "transportation_issues": "severe",
+            "safety_concerns": "elevated"
+          }
+        },
+        "inference_rules": {
+          "if": "power_outage > 2_hours AND operator_coverage < 70% AND storm_active",
+          "then": [
+            "activate_generator_priority_systems",
+            "consolidate_production_to_essential_lines",
+            "implement_skeleton_crew_protocols", 
+            "defer_non_critical_maintenance"
+          ]
+        },
+        "expected_impact": {
+          "production_reduction": "80%",
+          "affected_jobs": 15,
+          "recovery_time_hours": 8,
+          "cost_impact": "severe"
+        }
+      }
+    },
+    "medium_impact_combinations": {
+      "scenario_4": {
+        "name": "quality_issue_cascade",
+        "description": "Quality problems in upstream process affecting multiple downstream jobs",
+        "factors": {
+          "quality": {
+            "defect_rate": "15%",
+            "affected_part_types": 3,
+            "rework_capacity": "limited",
+            "customer_complaints": 2
+          },
+          "production": {
+            "jobs_requiring_rework": 6,
+            "schedule_disruption": "moderate",
+            "machine_availability": "constrained"
+          }
+        },
+        "inference_rules": {
+          "if": "defect_rate > 10% AND rework_jobs > 4",
+          "then": [
+            "halt_affected_production_lines",
+            "implement_enhanced_quality_checks",
+            "allocate_dedicated_rework_capacity",
+            "notify_customers_of_potential_delays"
+          ]
+        },
+        "expected_impact": {
+          "production_reduction": "25%", 
+          "affected_jobs": 6,
+          "recovery_time_hours": 12,
+          "cost_impact": "moderate"
+        }
+      },
+      "scenario_5": {
+        "name": "maintenance_window_overlap",
+        "description": "Scheduled maintenance overlapping with high-demand production period",
+        "factors": {
+          "maintenance": {
+            "scheduled_machines": 3,
+            "estimated_downtime_hours": 6,
+            "critical_path_impact": true
+          },
+          "production": {
+            "high_priority_jobs": 7,
+            "deadline_pressure": "high",
+            "alternative_machine_capacity": "limited"
+          }
+        },
+        "inference_rules": {
+          "if": "maintenance_overlap AND high_priority_jobs > 5",
+          "then": [
+            "reschedule_non_critical_maintenance",
+            "expedite_critical_maintenance_tasks",
+            "redistribute_jobs_to_available_machines",
+            "negotiate_delivery_extensions"
+          ]
+        },
+        "expected_impact": {
+          "production_reduction": "35%",
+          "affected_jobs": 7, 
+          "recovery_time_hours": 4,
+          "cost_impact": "moderate"
+        }
+      }
+    },
+    "placeholder_scenarios": {
+      "synthetic_weather": [
+        {
+          "type": "extreme_heat_wave",
+          "temperature_range": "35-42°C",
+          "duration": "3-7 days",
+          "impact": "cooling_system_stress"
+        },
+        {
+          "type": "severe_storm",
+          "wind_speed": "60-90 mph", 
+          "duration": "4-8 hours",
+          "impact": "power_grid_instability"
+        },
+        {
+          "type": "winter_freeze",
+          "temperature_range": "-10 to -25°C",
+          "duration": "12-48 hours", 
+          "impact": "equipment_cold_start_issues"
+        }
+      ],
+      "synthetic_supply_chain": [
+        {
+          "type": "coil_delivery_delay",
+          "delay_duration": "1-7 days",
+          "affected_materials": "primary_steel_coils",
+          "impact": "production_line_starvation"
+        },
+        {
+          "type": "supplier_capacity_constraint", 
+          "capacity_reduction": "30-60%",
+          "duration": "2-4 weeks",
+          "impact": "long_term_planning_disruption"
+        },
+        {
+          "type": "transportation_strike",
+          "affected_routes": "primary_logistics_corridors",
+          "duration": "3-14 days", 
+          "impact": "multi_supplier_delivery_delays"
+        }
+      ],
+      "synthetic_energy": [
+        {
+          "type": "peak_demand_pricing",
+          "price_multiplier": "2.0-4.0x",
+          "duration": "2-6 hours",
+          "impact": "production_cost_optimization_required"
+        },
+        {
+          "type": "grid_instability",
+          "voltage_fluctuation": "±15%",
+          "duration": "30 minutes-3 hours",
+          "impact": "sensitive_equipment_protection"
+        },
+        {
+          "type": "scheduled_power_outage",
+          "duration": "4-12 hours", 
+          "advance_notice": "24-72 hours",
+          "impact": "production_schedule_rearrangement"
+        }
+      ]
+    }
+  }
+}

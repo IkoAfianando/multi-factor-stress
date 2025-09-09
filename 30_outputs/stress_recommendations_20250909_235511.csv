@@ -1,0 +1,5 @@
+scenario_id,action,priority,estimated_cost,time_to_implement_hours,expected_benefit,risk_mitigation
+heat_wave_power_shortage,shutdown_heat_sensitive_machines,immediate,75000.0,0.5,Reduces risk of 45% production impact,Prevents equipment damage
+heat_wave_power_shortage,redirect_jobs_to_climate_controlled_lines,immediate,37500.0,2.0,Reduces risk of 45% production impact,Maintains production flow
+heat_wave_power_shortage,delay_non_critical_production,immediate,22500.0,0.25,Reduces risk of 45% production impact,Preserves resource allocation
+heat_wave_power_shortage,activate_emergency_cooling,immediate,112500.0,1.5,Reduces risk of 45% production impact,Ensures operational continuity

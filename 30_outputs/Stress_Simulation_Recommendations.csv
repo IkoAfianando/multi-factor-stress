@@ -1,0 +1,21 @@
+scenario_id,action,priority,estimated_cost,time_to_implement_hours,expected_benefit,risk_mitigation,affected_machines,implementation_notes
+extreme_heat_power_shortage,shutdown_heat_sensitive_machines,immediate,75000,0.5,Prevents 45% production loss,Prevents equipment damage,"1225-1,Variant 4000,Variant 6000",Coordinate with facilities team for cooling system assessment
+extreme_heat_power_shortage,redirect_jobs_to_climate_controlled_lines,immediate,30000,2.0,Maintains production flow,Maintains production flow,All available,Update job scheduling system and notify operators
+extreme_heat_power_shortage,delay_non_critical_production,high,18000,0.25,Preserves resource allocation,Preserves resource allocation,Non-essential,Communicate delays to customers proactively
+extreme_heat_power_shortage,activate_emergency_cooling,immediate,112500,1.5,Ensures operational continuity,Ensures operational continuity,Critical systems,Verify backup cooling capacity and power requirements
+supply_delay_demand_surge,prioritize_existing_stock_usage,high,12000,4.0,Reduces risk of 60% production impact,General risk reduction,Stock-dependent,Audit current inventory levels and optimize usage
+supply_delay_demand_surge,negotiate_customer_deadline_extensions,medium,6000,8.0,Maintains customer relationships,Maintains customer relationships,N/A,Prepare communication templates and alternative delivery schedules
+supply_delay_demand_surge,activate_backup_supplier_network,high,36000,4.0,Addresses root cause,Addresses root cause,Supply-dependent,Contact secondary suppliers and negotiate emergency pricing
+supply_delay_demand_surge,implement_material_substitution_protocol,medium,36000,4.0,Addresses root cause,Addresses root cause,Compatible machines,Verify material specifications and quality requirements
+storm_outage_operator_shortage,activate_generator_priority_systems,immediate,112500,1.5,Prevents 80% production loss,Ensures operational continuity,Essential systems,Test generator capacity and fuel levels
+storm_outage_operator_shortage,consolidate_production_to_essential_lines,immediate,30000,2.0,Prevents 80% production loss,Maintains production flow,Priority machines,Identify most critical production lines and consolidate resources
+storm_outage_operator_shortage,implement_skeleton_crew_protocols,high,12000,4.0,Maintains operational stability,General risk reduction,Staffed areas,Activate emergency staffing procedures and cross-training
+storm_outage_operator_shortage,defer_non_critical_maintenance,medium,18000,0.25,Preserves resource allocation,Preserves resource allocation,Maintenance schedule,Reschedule non-urgent maintenance activities
+quality_issue_cascade,halt_affected_production_lines,immediate,75000,0.5,Prevents defect propagation,Prevents equipment damage,Quality-compromised,Immediate quality assessment and containment procedures
+quality_issue_cascade,implement_enhanced_quality_checks,high,30000,2.0,Reduces defect rate,Addresses root cause,All production,Deploy additional quality control measures and inspection points
+quality_issue_cascade,allocate_dedicated_rework_capacity,medium,36000,4.0,Recovers production,Maintains production flow,Rework stations,Set up dedicated rework areas and assign experienced staff
+quality_issue_cascade,notify_customers_of_potential_delays,low,6000,8.0,Maintains customer relationships,Maintains customer relationships,N/A,Prepare customer notifications and mitigation plans
+maintenance_window_overlap,reschedule_non_critical_maintenance,high,18000,0.25,Reduces risk of 35% production impact,Preserves resource allocation,Scheduled maintenance,Evaluate maintenance criticality and reschedule appropriately
+maintenance_window_overlap,expedite_critical_maintenance_tasks,immediate,45000,1.5,Maintains operational continuity,Ensures operational continuity,Critical equipment,Allocate additional resources to complete essential maintenance faster
+maintenance_window_overlap,redistribute_jobs_to_available_machines,high,30000,2.0,Maintains production flow,Maintains production flow,Alternative machines,Update production schedules and balance machine loads
+maintenance_window_overlap,negotiate_delivery_extensions,medium,6000,8.0,Maintains customer relationships,Maintains customer relationships,N/A,Contact customers to discuss adjusted delivery schedules

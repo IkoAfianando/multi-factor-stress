@@ -1,0 +1,116 @@
+{
+  "data_sources": {
+    "existing_collections": {
+      "machines": {
+        "path": "dump/apms-today/machines.bson",
+        "key_fields": ["_id", "name", "factoryId", "machineClassId", "locationId", "verified"],
+        "stress_relevance": "HIGH",
+        "usage": "Machine availability and capacity modeling"
+      },
+      "jobs": {
+        "path": "dump/apms-today/jobs.bson", 
+        "key_fields": ["_id", "name", "priorityStatus", "status", "dueDate", "machineClassId", "locationId"],
+        "stress_relevance": "HIGH",
+        "usage": "Production scheduling and priority conflict analysis"
+      },
+      "timerlogs": {
+        "path": "dump/apms-today/timerlogs.bson",
+        "key_fields": ["_id", "machineId", "jobId", "status", "cycle", "time", "startedAt", "endedAt"],
+        "stress_relevance": "HIGH", 
+        "usage": "Production efficiency and downtime tracking"
+      },
+      "parts": {
+        "path": "dump/apms-today/parts.bson",
+        "key_fields": ["_id", "name", "stockStatus", "inventory_level"],
+        "stress_relevance": "MEDIUM",
+        "usage": "Supply chain and inventory management"
+      },
+      "locations": {
+        "path": "dump/apms-today/locations.bson",
+        "key_fields": ["_id", "name", "factoryId", "capacity"],
+        "stress_relevance": "MEDIUM",
+        "usage": "Spatial bottleneck analysis"
+      },
+      "users": {
+        "path": "dump/apms-today/users.bson",
+        "key_fields": ["_id", "name", "role", "shift_pattern"],
+        "stress_relevance": "MEDIUM",
+        "usage": "Operator availability modeling"
+      }
+    },
+    "missing_critical_data": {
+      "weather": {
+        "required_fields": ["temperature", "humidity", "precipitation", "wind_speed", "storm_alerts"],
+        "stress_scenarios": ["extreme_heat", "cooling_failure", "storm_damage", "humidity_issues"],
+        "placeholder_source": "synthetic_weather_api",
+        "impact_level": "HIGH"
+      },
+      "energy": {
+        "required_fields": ["power_consumption", "grid_load", "peak_pricing", "outage_alerts"],
+        "stress_scenarios": ["power_outage", "peak_demand_surge", "grid_instability", "generator_failure"],
+        "placeholder_source": "synthetic_utility_feed",
+        "impact_level": "HIGH"
+      },
+      "supply_chain": {
+        "required_fields": ["delivery_schedules", "supplier_performance", "transportation_status", "inventory_alerts"],
+        "stress_scenarios": ["coil_delivery_delay", "supplier_shortage", "transport_disruption", "quality_rejection"],
+        "placeholder_source": "synthetic_logistics_api", 
+        "impact_level": "CRITICAL"
+      }
+    }
+  },
+  "stress_factor_mapping": {
+    "production_disruption": {
+      "data_sources": ["machines", "timerlogs", "jobs"],
+      "synthetic_factors": ["weather", "energy"],
+      "compound_scenarios": [
+        {
+          "name": "heat_wave_shutdown",
+          "triggers": ["temperature > 35C", "machine_cooling_failure", "high_priority_jobs"],
+          "affected_systems": ["machines", "jobs", "timerlogs"]
+        }
+      ]
+    },
+    "supply_shortage": {
+      "data_sources": ["parts", "jobs"],
+      "synthetic_factors": ["supply_chain"],
+      "compound_scenarios": [
+        {
+          "name": "coil_delay_cascade", 
+          "triggers": ["delivery_delay > 2_days", "inventory_low", "production_deadline"],
+          "affected_systems": ["jobs", "parts", "timerlogs"]
+        }
+      ]
+    },
+    "resource_conflict": {
+      "data_sources": ["machines", "jobs", "users", "locations"],
+      "synthetic_factors": ["energy"],
+      "compound_scenarios": [
+        {
+          "name": "peak_demand_reallocation",
+          "triggers": ["energy_peak_pricing", "multiple_high_priority_jobs", "limited_machine_capacity"],
+          "affected_systems": ["machines", "jobs", "users", "energy"]
+        }
+      ]
+    }
+  },
+  "simulation_parameters": {
+    "time_windows": {
+      "short_term": "1-4 hours",
+      "medium_term": "1-7 days", 
+      "long_term": "1-4 weeks"
+    },
+    "severity_levels": {
+      "minor": "5-15% production impact",
+      "moderate": "15-35% production impact", 
+      "severe": "35-70% production impact",
+      "critical": "70%+ production shutdown"
+    },
+    "recovery_factors": {
+      "machine_repair_time": "2-8 hours",
+      "supply_restock_time": "1-5 days",
+      "weather_duration": "4-48 hours",
+      "energy_restoration": "1-12 hours"
+    }
+  }
+}
